@@ -10,12 +10,19 @@ pub struct Rectangle {
 }
 
 pub struct Cercle {
-    centre: Point,
-    rayon: f64,
+    pub centre: Point,
+    pub rayon: f64,
 }
 impl Point {
     pub fn new(x: f64, y: f64) -> Self {
         Point { x, y }
+    }
+
+    pub fn centre(largeur: f64, longueur: f64) -> Self {
+        Self {
+            x: largeur / 2.,
+            y: longueur / 2.,
+        }
     }
 }
 
@@ -39,6 +46,17 @@ impl Rectangle {
 impl Cercle {
     pub fn new(centre: Point, rayon: f64) -> Self {
         Self { centre, rayon }
+    }
+
+    pub fn polaire(&self, angle: f64) -> Point {
+        let x = self.rayon * angle.cos(); // x = rho * cos(theta)
+        let y = self.rayon * angle.sin(); // y = rho * sin(theta)
+        Point { x, y }
+    }
+
+    pub fn centrer(&mut self, largeur: f64, longueur: f64) {
+        self.centre.x += largeur / 2.;
+        self.centre.y += longueur / 2.;
     }
 
     pub fn tracer(&self) {
